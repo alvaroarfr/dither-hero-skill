@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brand: Your headline goes here</title>
+<style>
+@font-face{font-family:"Geist";font-weight:100 900;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-weight:400;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeE9KK5U5Ck.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fAZ9hiA.woff2) format("woff2")}
+
+:root{--bg:#0E0E10;--ink:#EDEDED;--mark:#9AA7FF;--u:1px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow:hidden}
+body{color:var(--ink);font-family:"Geist",system-ui,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision}
+a{color:inherit;text-decoration:none}
+
+/* WebGL artboard, 1440 x 1000, scaled and placed from JavaScript */
+.board{position:fixed;left:50%;top:0;width:1440px;height:1000px;transform-origin:0 0;z-index:1}
+.board canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+
+/* Type layer */
+.ui{position:fixed;inset:0;z-index:2;pointer-events:none}
+.ui a{pointer-events:auto}
+.ui>*{position:absolute}
+
+.logo{left:calc(45*var(--u));top:calc(36.84*var(--u));font-family:"Inter",system-ui,sans-serif;font-weight:500;font-size:calc(20*var(--u));line-height:1.2;letter-spacing:-.08em}
+
+.links,.btn{font-family:"Geist Mono",ui-monospace,monospace;font-weight:400;font-size:max(10px,calc(16.39*var(--u)));line-height:1.2;letter-spacing:calc(-.68*var(--u))}
+.links{left:calc(45*var(--u));top:calc(78*var(--u));display:flex;gap:calc(28*var(--u));opacity:.75}
+.btn{right:calc(45*var(--u));top:calc(31*var(--u));height:max(24px,calc(35.67*var(--u)));padding:0 max(8px,calc(16*var(--u)));display:flex;align-items:center;justify-content:center;border:1px solid var(--ink);border-radius:0}
+
+.h{font-family:"Geist",system-ui,sans-serif;font-weight:400;font-size:max(34px,calc(96*var(--u)));line-height:1;letter-spacing:-.08em}
+.h1{left:calc(45*var(--u));top:calc(155.3*var(--u));white-space:pre}
+.h2{right:calc(44.7*var(--u));bottom:calc(40*var(--u));width:max(132px,calc(380*var(--u)));text-align:left}
+
+.stat{display:flex;gap:max(7px,calc(12.2*var(--u)))}
+.stat i{flex:none;display:block;width:max(8px,calc(13*var(--u)));height:max(8px,calc(13*var(--u)));background:var(--mark)}
+.stat b{display:block;font-family:"Geist",system-ui,sans-serif;font-weight:500;font-size:max(9px,calc(12*var(--u)));line-height:1.1}
+.stat span{display:block;font-family:"Geist Mono",ui-monospace,monospace;font-weight:400;font-size:max(9px,calc(12*var(--u)));line-height:1.1;opacity:.6;margin-top:calc(1.9*var(--u));white-space:pre}
+.s1,.s2,.s3{left:calc(1215*var(--u))}
+.s1{top:calc(160*var(--u))}
+.s2{top:calc(212*var(--u))}
+.s3{top:calc(264*var(--u))}
+
+.note{left:calc(45*var(--u));top:50%;font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;opacity:.6}
+.tag{left:calc(45*var(--u));bottom:calc(40*var(--u));width:max(200px,calc(314*var(--u)));font-family:"Geist",system-ui,sans-serif;font-weight:500;font-size:max(11px,calc(18*var(--u)));line-height:1.1}
+
+/* Portrait: phones and portrait tablets */
+body.portrait .logo{left:16px;top:20px;font-size:20px}
+body.portrait .btn{right:16px;top:14px;height:34px;padding:0 14px;font-size:13px;letter-spacing:-.4px}
+body.portrait .links{left:16px;top:64px;transform:none;gap:18px;font-size:11.5px;letter-spacing:-.3px}
+body.portrait .h{font-size:clamp(44px,13.5vw,72px)}
+body.portrait .h1{left:16px;top:100px}
+body.portrait .h2{right:16px;bottom:166px;width:min(72%,330px);text-align:right}
+body.portrait .tag{left:16px;bottom:72px;width:min(330px,calc(100% - 32px));font-size:14px}
+body.portrait .stat{top:auto;bottom:16px;width:calc((100% - 52px)/3);gap:7px}
+body.portrait .stat i{width:9px;height:9px;margin-top:1px}
+body.portrait .stat b,body.portrait .stat span{font-size:10.5px;white-space:normal;margin-top:0}
+body.portrait .stat span{margin-top:2px}
+body.portrait .s3{left:16px;right:auto}
+body.portrait .s1{left:calc(26px + (100% - 52px)/3);right:auto}
+body.portrait .s2{right:16px;left:auto}
+</style>
+<script>
+/* ============ CONFIG: the only block you edit for colours, model and motion ============ */
+window.CONFIG = {
+  glbUrl: '',               // path or URL of the model; empty = built-in demo cube
+  size: 880,                // model height in artboard units (artboard is 1440 x 1000)
+  center: [765, 500],       // model centre in artboard units, measured from the top left
+  quarterTurns: 0,          // 0..3: turn the model about Y in 90deg steps until it faces +z
+  bg: '#0E0E10',            // page colour
+  ink: '#EDEDED',           // text and button outline
+  mark: '#9AA7FF',          // stat squares
+  dotLight: '#B8C4FF',      // dither colour for lit areas
+  dotDark: '#0E0E10',       // dither colour for shadow areas (usually = bg; light mode: the ink colour)
+  invert: false,            // true swaps which areas get light and dark dots
+  spinOffsetDeg: -45,       // start angle of the turntable
+  spinPeriodS: 15,          // seconds per full turn
+  portrait: null,           // optional { size, center } used below aspect 0.9, for wide models
+  fitPose: { rx: -20, ry: 30 }, // pose used to size the model so it never clips
+  particle: 'embers'        // embers | rise | fall | stream
+};
+(function(s){ s.setProperty('--bg', CONFIG.bg); s.setProperty('--ink', CONFIG.ink); s.setProperty('--mark', CONFIG.mark); })(document.documentElement.style);
+</script>
+</head>
+<body>
+
+<div class="board" id="board"><canvas id="gl" aria-hidden="true"></canvas></div>
+
+<div class="ui" id="ui">
+  <a class="logo" href="#">Brand</a>
+  <nav class="links">
+    <a href="#">ONE</a>
+    <a href="#">TWO</a>
+    <a href="#">THREE</a>
+    <a href="#">FOUR</a>
+  </nav>
+  <a class="btn" href="#">ACTION</a>
+
+  <h1 class="h h1">Your headline
+goes here.</h1>
+
+  <div class="stat s1"><i></i><div><b>00</b><span>STAT ONE</span></div></div>
+  <div class="stat s2"><i></i><div><b>00</b><span>STAT TWO</span></div></div>
+  <div class="stat s3"><i></i><div><b>00</b><span>STAT
+THREE</span></div></div>
+
+  <p class="h h2">Second line<br>of display.</p>
+  <p class="tag">One sentence about what you offer.<br>A second sentence that finishes the thought.</p>
+  <p class="note" id="note" hidden>Model unavailable.</p>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+const ART_W = 1440, ART_H = 1000;
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const BG = hex(CONFIG.bg), LIGHT = hex(CONFIG.dotLight), DARK = hex(CONFIG.dotDark);
+// particle presets: drift direction (deg), drift strength, swirl strength
+const PRESET = { embers: [15, 0.35, 1.0], rise: [90, 0.55, 1.7], fall: [-90, 0.5, 0.6], stream: [180, 0.8, 0.2] };
+const PART = PRESET[CONFIG.particle] || PRESET.embers;
+
+const canvas = document.getElementById('gl');
+const board = document.getElementById('board');
+const gl = canvas.getContext('webgl2', {
+  alpha: false, antialias: false, depth: false, stencil: false,
+  premultipliedAlpha: true, preserveDrawingBuffer: false
+});
+if (!gl) return;
+
+const extFloat = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
+const CAN_DIS = !!extFloat;
+const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+let reduced = reduceMQ.matches;
+
+/* ------------------------------------------------------------------ */
+/* Shaders                                                             */
+/* ------------------------------------------------------------------ */
+const HEAD = '#version 300 es\nprecision highp float;\nprecision highp int;\n';
+
+const VS_FULL = HEAD + `
+out vec2 vUv;
+void main(){
+  vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+  vec2 pos = p * 2.0 - 1.0;
+  vUv = pos * 0.5 + 0.5;
+  gl_Position = vec4(pos, 0.0, 1.0);
+}`;
+
+const VS_MESH = HEAD + `
+layout(location=0) in vec3 aPos;
+layout(location=1) in vec3 aNrm;
+uniform mat4 uModel;
+uniform mat3 uNormalMat;
+uniform vec2 uSize;
+uniform vec2 uCenter;
+uniform float uD;
+uniform vec3 uStretch;
+out vec3 vNormal;
+out vec3 vViewPos;
+out vec3 vLocal;
+void main(){
+  vec3 wp = (uModel * vec4(aPos, 1.0)).xyz;
+  float w = (uD - wp.z) / uD;
+  vec2 cxy = (uCenter * w + wp.xy) * 2.0 / uSize - w;
+  gl_Position = vec4(cxy, -wp.z / uD, w);
+  vNormal = normalize(uNormalMat * aNrm);
+  vViewPos = wp;
+  vLocal = aPos * uStretch;
+}`;
+
+const FS_MESH = HEAD + `
+in vec3 vNormal;
+in vec3 vViewPos;
+in vec3 vLocal;
+uniform float uFlow;     // flow time
+uniform float uD;
+uniform vec2 uPointer;   // pointer in px relative to box centre
+uniform float uHover;
+uniform float uRadius;
+uniform mat3 uRot;
+out vec4 outColor;
+
+const vec3 TINT = vec3(0.86, 0.87, 0.90);
+const float FLOW_SCALE = 1.9;
+const float SHARP = 0.25;
+const float BRIGHT = 1.25;
+const float DEPTH = 0.8;
+
+float ss(float a, float b, float x){ float t = clamp((x - a) / (b - a), 0.0, 1.0); return t * t * (3.0 - 2.0 * t); }
+
+float lmHeight(vec3 q, float t, float s){
+  vec3 w = q;
+  w += 0.75 * sin(w.zxy * 0.93 + vec3(1.7, 9.2, 4.1) + t * vec3(0.71, 0.53, 0.89));
+  w += 0.30 * sin(w.yzx * 1.71 + vec3(6.3, 2.8, 7.5) - t * vec3(0.47, 0.83, 0.61));
+  w += 0.14 * sin(w.zxy * 2.87 + vec3(3.9, 5.1, 0.6) + t * vec3(0.37, 0.29, 0.53));
+  float g = sin(w.x) * cos(w.y) + sin(w.y) * cos(w.z) + sin(w.z) * cos(w.x);
+  float r = sin(1.3 * w.x + 0.6 * w.z) * cos(1.2 * w.y - 0.4 * w.x);
+  float k = mix(0.6, 0.08, s);
+  float swell = sin(0.55 * q.x + 0.31 * t) * sin(0.62 * q.y - 1.3) * sin(0.5 * q.z + 0.7 + 0.23 * t);
+  return g * 0.4 + swell * 0.45 - s * sqrt(r * r + k * k) * 0.5;
+}
+
+float band(float x, float at, float width){
+  float d = (x - at) / (width * mix(1.35, 0.7, SHARP));
+  float d2 = d * d;
+  return exp(-d2 * d2 * 0.6 - d2 * 0.4);
+}
+
+float lmStudio(vec3 R){
+  float y = R.y;
+  float az = atan(R.x, R.z);
+  float around = 0.68 + 0.32 * cos(az + 0.3);
+  float m = 0.07 + 0.35 * ss(0.0, 1.0, y) - 0.04 * ss(-0.1, -0.9, y);
+  m += around * (1.3 * band(y, 0.86, 0.16) + 0.85 * band(y, 0.44, 0.07) + 1.5 * band(y, 0.17, 0.05)
+               + 0.95 * band(y, -0.3, 0.06) + 0.35 * band(y, -0.62, 0.12));
+  m += (1.6 * band(az, -0.8, 0.14) + 1.1 * band(az, 1.15, 0.1)) * ss(-0.4, 0.0, y) * ss(0.95, 0.6, y);
+  m += 0.7 * band(abs(az), 2.8, 0.25) * band(y, 0.1, 0.2);
+  float card = (0.25 + 0.95 * ss(-0.35, 0.55, y)) * band(y, 0.12, 0.42);
+  m += card * (band(az, -0.36, 0.2) + 0.8 * band(az, 0.46, 0.17));
+  m *= (1.0 - 0.85 * band(y, -0.03, 0.04));
+  return m;
+}
+
+vec3 softEnv(vec3 d){
+  float y = d.y;
+  float n = ss(0.25, 0.75, y) * 1.4;
+  float r = 0.2 + 0.06 * (1.0 - abs(y));
+  float i = ss(0.0, -0.4, y) * 0.05;
+  vec3 c = vec3(r + n + i, r + n + i, 1.02 * r + n + i);
+  c += 0.45 * ss(cos(0.9), cos(0.35), dot(d, normalize(vec3(-1.0, 0.25, 0.3))));
+  c += 0.35 * ss(cos(0.9), cos(0.35), dot(d, normalize(vec3(1.0, 0.25, -0.3))));
+  return c;
+}
+
+vec2 envBRDF(float NoV, float rough){
+  const vec4 c0 = vec4(-1.0, -0.0275, -0.572, 0.022);
+  const vec4 c1 = vec4(1.0, 0.0425, 1.04, -0.04);
+  vec4 r = rough * c0 + c1;
+  float a004 = min(r.x * r.x, exp2(-9.28 * NoV)) * r.x + r.y;
+  return vec2(-1.04, 1.04) * a004 + r.zw;
+}
+
+vec3 aces(vec3 x){
+  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+}
+vec3 srgb(vec3 c){
+  return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+}
+
+void main(){
+  float t = uFlow;
+  vec3 V = normalize(vec3(0.0, 0.0, uD) - vViewPos);
+  vec3 N = normalize(vNormal);
+  vec3 face = cross(dFdx(vViewPos), dFdy(vViewPos));
+  if (dot(N, face) * dot(V, face) < 0.0) N = -N;
+
+  // bump from the flowing height field
+  float freq = 2.6 / FLOW_SCALE;
+  vec3 q = vLocal * freq;
+  float fN = length(fwidth(N));
+  float fQ = length(fwidth(q));
+  float form = mix(0.3, 1.0, 1.0 - ss(0.02, 0.12, fN));
+  float fine = 1.0 - ss(0.1, 0.4, fQ);
+  const float e = 0.015;
+  float h0 = lmHeight(q, t, SHARP);
+  vec3 grad = vec3(lmHeight(q + vec3(e, 0.0, 0.0), t, SHARP) - h0,
+                   lmHeight(q + vec3(0.0, e, 0.0), t, SHARP) - h0,
+                   lmHeight(q + vec3(0.0, 0.0, e), t, SHARP) - h0) * (freq / e);
+  vec3 g = uRot * grad;
+  g -= N * dot(g, N);
+  float strength = DEPTH * 0.9 * form * fine * mix(0.55, 1.0, ss(0.0, 0.4, dot(N, V)));
+  N = normalize(N - g * strength);
+
+  // cursor ripples
+  if (uHover > 0.001) {
+    vec2 ptr = (uPointer - vViewPos.xy) / uRadius;
+    float r = max(length(ptr), 1e-4);
+    vec2 away = -ptr / r;
+    float ring = cos(17.0 * r - 9.0 * t) * exp(-2.6 * r) * (1.0 - exp(-26.0 * r))
+               + 0.45 * cos(29.0 * r - 13.0 * t + 1.3) * exp(-4.5 * r) * (1.0 - exp(-40.0 * r));
+    float dent = 2.2 * r * exp(-7.0 * r * r);
+    N = normalize(N + vec3(away * (0.55 * ring + 0.8 * dent) * 0.8 * uHover, 0.0));
+  }
+
+  float NoV0 = dot(N, V);
+  if (NoV0 < 0.04) N = normalize(N + V * (0.04 - NoV0));
+  float NoV = clamp(dot(N, V), 0.0, 1.0);
+  vec3 R = reflect(-V, N);
+
+  vec3 tint = pow(TINT, vec3(2.2));
+  float rough = 0.01 + 0.75 * 0.02;
+  vec3 F0 = tint * BRIGHT;
+  vec3 hue = mix(vec3(1.02, 1.0, 0.97), vec3(0.94, 0.98, 1.06), ss(-0.3, 0.6, R.y));
+  float st = lmStudio(R);
+  vec3 envScale = mix(vec3(1.0), st * hue, 0.8);
+  vec3 emitted = tint * hue * max(st - 0.6, 0.0) * 0.3 * 0.8 * BRIGHT;
+  vec2 brdf = envBRDF(NoV, rough);
+  vec3 col = softEnv(R) * (F0 * brdf.x + brdf.y) * envScale + emitted;
+
+  outColor = vec4(srgb(aces(col)), 1.0);
+}`;
+
+const FS_DITHER = HEAD + `
+in vec2 vUv;
+uniform sampler2D uSrc;
+uniform vec2 uRes;
+uniform vec3 uDark;
+uniform vec3 uLight;
+uniform float uInv;
+out vec4 o;
+void main(){
+  const float C = 0.002;
+  float asp = uRes.x / uRes.y;
+  vec2 q = vUv * vec2(asp, 1.0);
+  ivec2 cell = ivec2(floor(q / C));
+  vec2 cc = (vec2(cell) + 0.5) * C;
+  vec2 inv = vec2(1.0 / asp, 1.0);
+  float d = 0.25 * C;
+  vec4 s = 0.25 * (texture(uSrc, (cc + vec2(-d, -d)) * inv) + texture(uSrc, (cc + vec2(d, -d)) * inv)
+                 + texture(uSrc, (cc + vec2(-d, d)) * inv) + texture(uSrc, (cc + vec2(d, d)) * inv));
+  float a = s.a;
+  vec3 rgb = a > 0.001 ? s.rgb / a : vec3(0.0);
+  int v = 0;
+  for (int i = 0; i < 3; i++) {
+    int bx = (cell.x >> i) & 1;
+    int by = (cell.y >> i) & 1;
+    v += (2 * (bx ^ by) + by) << (2 * (2 - i));
+  }
+  float t = (float(v) + 0.5) / 64.0;
+  float luma = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
+  float bit = floor(mix(luma, 1.0 - luma, uInv) + t);
+  vec3 col = mix(uDark, uLight, bit);
+  o = vec4(col * a, a);
+}`;
+
+const GLSL_NOISE = `
+vec2 hash22(vec2 p){
+  p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+  return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
+}
+float gnoise(vec2 p){
+  vec2 i = floor(p), f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(dot(hash22(i), f), dot(hash22(i + vec2(1.0, 0.0)), f - vec2(1.0, 0.0)), u.x),
+             mix(dot(hash22(i + vec2(0.0, 1.0)), f - vec2(0.0, 1.0)), dot(hash22(i + vec2(1.0, 1.0)), f - vec2(1.0, 1.0)), u.x), u.y);
+}`;
+
+const FS_BURST = HEAD + `
+in vec2 vUv;
+uniform sampler2D uPrev;
+uniform vec2 uAsp;
+uniform vec2 uA;
+uniform vec2 uB;
+uniform float uDt;
+uniform float uHover;
+uniform vec3 uPart;     // drift angle (rad), drift strength, swirl strength
+out vec4 o;
+${GLSL_NOISE}
+void main(){
+  vec4 st = texelFetch(uPrev, ivec2(gl_FragCoord.xy), 0);
+  vec2 x = st.xy * 0.3;
+  vec2 v = st.zw;
+  vec2 q = vUv * uAsp;
+  const float R = 0.16;
+  const float W = 5.0 / 1.6;
+
+  vec2 ab = uB - uA;
+  float ab2 = dot(ab, ab);
+  float abl = sqrt(ab2);
+  float t = ab2 > 1e-12 ? clamp(dot(q - uA, ab) / ab2, 0.0, 1.0) : 0.0;
+  vec2 off = q - (uA + ab * t);
+  float d = length(off);
+  float f = d < R ? pow(1.0 - (d / R) * (d / R), 2.0) : 0.0;
+  vec2 away = off / max(d, 0.08 * R);
+  vec2 along = abl > 1e-6 ? ab / abl : vec2(0.0);
+  float speed = min(abl / uDt, 1.0);
+  vec2 k = (0.55 * away + 1.0 * along) * speed * min(abl / R, 1.0) * f * uHover;
+  k *= 0.55 * 2.2 * W * R;
+  k += vec2(cos(uPart.x), sin(uPart.x)) * length(k) * 0.6 * uPart.y;
+
+  vec2 dm = q - uB;
+  float dml = length(dm);
+  float hf = dml < R ? pow(1.0 - (dml / R) * (dml / R), 2.0) : 0.0;
+  vec2 hold = dm / max(dml, 1e-4) * 0.06 * R * 0.55 * hf * uHover;
+
+  float ang = clamp(gnoise(q / 0.12 + 5.0 * vec2(7.13, 3.71)) * 2.2, -1.0, 1.0) * 0.55 * 7.0 * uPart.z * uDt;
+  mat2 turn = mat2(cos(ang), sin(ang), -sin(ang), cos(ang));
+
+  vec2 y = x - hold;
+  float e = exp(-W * uDt);
+  v += k;
+  vec2 c = v + W * y;
+  y = (y + c * uDt) * e;
+  v = turn * ((v - W * c * uDt) * e);
+  x = y + hold;
+
+  float mx = min(0.75 * R, 0.3);
+  float xl = length(x);
+  if (xl > mx) {
+    vec2 n = x / xl;
+    x = n * mx;
+    float vo = dot(v, n);
+    if (vo > 0.0) v -= n * vo;
+  }
+  o = vec4(x / 0.3, v);
+}`;
+
+const FS_LAG = HEAD + `
+uniform sampler2D uBurst;
+uniform sampler2D uLag;
+uniform float uDt;
+out vec4 o;
+void main(){
+  ivec2 ip = ivec2(gl_FragCoord.xy);
+  vec4 b = texelFetch(uBurst, ip, 0);
+  vec2 l = texelFetch(uLag, ip, 0).zw;
+  l = b.xy + (l - b.xy) * exp(-uDt / 0.16);
+  o = vec4(b.xy, l);
+}`;
+
+const FS_DIS = HEAD + `
+in vec2 vUv;
+uniform sampler2D uImg;
+uniform sampler2D uField;
+uniform vec2 uRes;
+uniform vec2 uFRes;
+out vec4 o;
+
+const float CELL = 0.0015;
+const float RAD = 0.16;
+const float FADE = 0.35;
+const float GLOW = 0.12;
+const vec3 GLOWC = vec3(1.0, 0.8863, 0.7216);
+const float AMT[4] = float[4](0.84, 1.14, 0.94, 1.24);
+const float TURN[4] = float[4](0.26, -0.18, -0.34, 0.10);
+const float LMIX[4] = float[4](0.0, 0.5, 0.2, 0.1);
+
+vec2 ASP;
+
+float ss(float a, float b, float x){ float t = clamp((x - a) / (b - a), 0.0, 1.0); return t * t * (3.0 - 2.0 * t); }
+vec4 F(vec2 q){ return texture(uField, q / ASP); }
+
+vec2 dispK(vec2 q, int k){
+  vec4 f = F(q);
+  vec2 d = mix(f.xy, f.zw, LMIX[k]) * 0.3 * AMT[k];
+  float c = cos(TURN[k]), s = sin(TURN[k]);
+  return mat2(c, s, -s, c) * d;
+}
+vec2 dispM(vec2 q){
+  vec4 f = F(q);
+  return mix(f.xy, f.zw, 0.2) * 0.3;
+}
+vec2 DD(vec2 q, int k){ return k < 0 ? dispM(q) : dispK(q, k); }
+
+// one Newton step: find r with r + D(r) = p
+vec2 newton(vec2 r, vec2 p, int k){
+  float e = 1.5 / uFRes.y;
+  vec2 d0 = DD(r, k);
+  vec2 dx = (DD(r + vec2(e, 0.0), k) - d0) / e;
+  vec2 dy = (DD(r + vec2(0.0, e), k) - d0) / e;
+  mat2 J = mat2(1.0 + dx.x, dx.y, dy.x, 1.0 + dy.y);
+  vec2 G = r + d0 - p;
+  vec2 dr = abs(determinant(J)) > 0.25 ? inverse(J) * G : G;
+  return r - dr;
+}
+
+uint hash(ivec2 c){
+  uint h = uint(c.x) * 0x8da6b343u ^ uint(c.y) * 0xd8163841u;
+  h ^= h >> 16;
+  h *= 0x7feb352du;
+  h ^= h >> 15;
+  return h;
+}
+
+void main(){
+  ASP = vec2(uRes.x / uRes.y, 1.0);
+  vec2 p = vUv * ASP;
+  float px = 1.0 / uRes.y;
+  ivec2 ipx = ivec2(gl_FragCoord.xy);
+  vec4 src = texelFetch(uImg, ipx, 0);
+
+  // rest look: nothing moved near here
+  vec4 f0 = F(p);
+  float thr = 0.02 * px;
+  bool act = max(length(f0.xy), length(f0.zw)) * 0.3 >= thr;
+  if (!act) {
+    for (int ring = 0; ring < 3 && !act; ring++) {
+      float rr = 0.05 * float(ring + 1);
+      for (int a = 0; a < 8; a++) {
+        float an = float(a) * 0.785398;
+        vec4 fs = F(p + rr * vec2(cos(an), sin(an)));
+        if (max(length(fs.xy), length(fs.zw)) * 0.3 >= thr) { act = true; break; }
+      }
+    }
+  }
+  if (!act) { o = src; return; }
+
+  vec2 r0 = newton(newton(p, p, -1), p, -1);
+  vec4 acc = vec4(0.0);
+  for (int k = 0; k < 4; k++) {
+    vec2 rk = newton(r0, p, k);
+    ivec2 base = ivec2(floor(rk / CELL - 0.5));
+    for (int j = 0; j < 4; j++) {
+      ivec2 ci = base + ivec2(j & 1, j >> 1);
+      if (ci.x < 0 || ci.y < 0) continue;
+      uint h = hash(ci);
+      if (int(h & 3u) != k) continue;
+      vec2 c = (vec2(ci) + 0.5) * CELL;
+      ivec2 ip = ivec2(floor(c * uRes.y));
+      if (ip.x >= int(uRes.x) || ip.y >= int(uRes.y)) continue;
+      vec2 mv = dispK(c, k);
+      float ml = length(mv);
+      float shown = ss(0.5 * CELL, 4.0 * CELL, ml);
+      if (shown <= 0.0) continue;
+      float far = ss(0.0, 0.75 * RAD, ml);
+      float spread = ss(0.0, 2.0 * CELL, ml);
+      float jit = float((h >> 8) & 255u) / 255.0;
+      float byt = float((h >> 16) & 255u) / 255.0;
+      float hs = 0.5 * CELL * (1.0 - 0.28 * shown * jit) * (1.0 + 0.3 * spread) * (1.0 - 0.5 * FADE * far);
+      vec2 L = c + mv;
+      vec2 ov = min(L + hs, p + 0.5 * px) - max(L - hs, p - 0.5 * px);
+      float cov = max(ov.x, 0.0) * max(ov.y, 0.0) / (px * px);
+      if (cov <= 0.0) continue;
+      vec4 s = texelFetch(uImg, ip, 0);
+      if (s.a <= 0.0) continue;
+      float luma = dot(s.rgb / s.a, vec3(0.2126, 0.7152, 0.0722));
+      vec3 col = s.rgb * (1.0 + 0.22 * shown * (byt - 0.5))
+               + GLOWC * GLOW * ss(0.0, 0.03, ml) * luma * s.a;
+      float a = cov * shown * (1.0 - FADE * far * 0.85);
+      acc += (1.0 - acc.a) * vec4(col, s.a) * a;
+    }
+  }
+
+  // the image where its own particle has not left
+  ivec2 own = ivec2(floor(p / CELL));
+  uint ho = hash(own);
+  float relOwn = ss(0.5 * CELL, 4.0 * CELL, length(dispK((vec2(own) + 0.5) * CELL, int(ho & 3u))));
+  acc += (1.0 - acc.a) * src * (1.0 - relOwn);
+  o = acc;
+}`;
+
+const FS_OUT = HEAD + `
+in vec2 vUv;
+uniform sampler2D uSrc;
+uniform vec3 uBg;
+out vec4 o;
+void main(){
+  vec4 c = texture(uSrc, vUv);
+  o = vec4(c.rgb + uBg * (1.0 - c.a), 1.0);
+}`;
+
+/* ------------------------------------------------------------------ */
+/* GL helpers                                                          */
+/* ------------------------------------------------------------------ */
+function compile(type, src){
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    console.error(gl.getShaderInfoLog(s));
+    const lines = src.split('\n');
+    console.error(lines.map((l, i) => (i + 1) + ': ' + l).join('\n'));
+    throw new Error('shader compile failed');
+  }
+  return s;
+}
+function program(vs, fs){
+  const p = gl.createProgram();
+  gl.attachShader(p, compile(gl.VERTEX_SHADER, vs));
+  gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+    console.error(gl.getProgramInfoLog(p));
+    throw new Error('program link failed');
+  }
+  const cache = {};
+  return { p, u(n){ return n in cache ? cache[n] : (cache[n] = gl.getUniformLocation(p, n)); } };
+}
+
+let P;
+try {
+  P = {
+    mesh: program(VS_MESH, FS_MESH),
+    dither: program(VS_FULL, FS_DITHER),
+    out: program(VS_FULL, FS_OUT)
+  };
+  if (CAN_DIS) {
+    P.burst = program(VS_FULL, FS_BURST);
+    P.lag = program(VS_FULL, FS_LAG);
+    P.dis = program(VS_FULL, FS_DIS);
+  }
+} catch (err) { console.error(err); return; }
+
+const emptyVAO = gl.createVertexArray();
+
+function makeTex(w, h, internal, filter){
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texStorage2D(gl.TEXTURE_2D, 1, internal, w, h);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  return t;
+}
+function makeTarget(w, h, internal, filter){
+  const tex = makeTex(w, h, internal, filter);
+  const fbo = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+  return { tex, fbo, w, h };
+}
+function freeTarget(t){ if (!t) return; gl.deleteTexture(t.tex); gl.deleteFramebuffer(t.fbo); }
+function clearTarget(t){
+  gl.bindFramebuffer(gl.FRAMEBUFFER, t.fbo);
+  gl.clearColor(0, 0, 0, 0);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+}
+function bindTex(unit, tex){ gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); }
+
+/* ------------------------------------------------------------------ */
+/* Layout                                                              */
+/* ------------------------------------------------------------------ */
+let vw = 0, vh = 0, K = 1, portrait = false;
+let boardRect = { left: 0, top: 0, width: ART_W, height: ART_H };
+let W = 2, H = 2;
+let T = {};          // render targets
+let msaa = null;     // multisampled fbo
+let sim = null;      // simulation targets
+let needsRedraw = true;
+
+function layout(){
+  vw = window.innerWidth; vh = window.innerHeight;
+  portrait = vw / vh < 0.9;
+  document.body.classList.toggle('portrait', portrait);
+  document.documentElement.style.setProperty('--u', Math.min(vw / 1440, vh / 1000) + 'px');
+  let top;
+  if (portrait) { K = Math.min(vw / 520, (vh - 360) / 1000); top = vh - 150 - ART_H * K; }
+  else { K = Math.min(vh / 1000, vw / 1100); top = vh - ART_H * K; }
+  K = Math.max(K, 0.05);
+  const w = ART_W * K;
+  board.style.top = top + 'px';
+  board.style.transform = 'translate(' + (-w / 2) + 'px,0) scale(' + K + ')';
+  boardRect = { left: (vw - w) / 2, top, width: w, height: ART_H * K };
+
+  const coarse = window.matchMedia('(pointer: coarse)').matches;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2, coarse ? 1.5 : 2);
+  let cw = Math.round(ART_W * K * dpr), ch = Math.round(ART_H * K * dpr);
+  const cap = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), 4096);
+  const big = Math.max(cw, ch);
+  if (big > cap) { const s = cap / big; cw = Math.round(cw * s); ch = Math.round(ch * s); }
+  cw = Math.max(cw, 2); ch = Math.max(ch, 2);
+  if (cw !== W || ch !== H || !T.model) allocate(cw, ch);
+  needsRedraw = true;
+}
+
+function allocate(w, h){
+  W = w; H = h;
+  canvas.width = W; canvas.height = H;
+  for (const k in T) freeTarget(T[k]);
+  T = {};
+  T.model = makeTarget(W, H, gl.RGBA8, gl.LINEAR);
+  T.dither = makeTarget(W, H, gl.RGBA8, gl.LINEAR);
+  T.dis = makeTarget(W, H, gl.RGBA8, gl.LINEAR);
+
+  if (msaa) { gl.deleteFramebuffer(msaa.fbo); gl.deleteRenderbuffer(msaa.color); gl.deleteRenderbuffer(msaa.depth); }
+  const samples = Math.min(4, gl.getParameter(gl.MAX_SAMPLES));
+  const color = gl.createRenderbuffer();
+  gl.bindRenderbuffer(gl.RENDERBUFFER, color);
+  gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.RGBA8, W, H);
+  const depth = gl.createRenderbuffer();
+  gl.bindRenderbuffer(gl.RENDERBUFFER, depth);
+  gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.DEPTH_COMPONENT24, W, H);
+  const fbo = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, color);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
+  msaa = { fbo, color, depth };
+
+  if (CAN_DIS) {
+    if (sim) { freeTarget(sim.b[0]); freeTarget(sim.b[1]); freeTarget(sim.l[0]); freeTarget(sim.l[1]); }
+    let fw = W * 0.4, fh = H * 0.4;
+    const s = Math.min(1, 512 / Math.max(fw, fh));
+    fw = Math.max(2, Math.round(fw * s)); fh = Math.max(2, Math.round(fh * s));
+    sim = {
+      w: fw, h: fh, i: 0, acc: 0,
+      b: [makeTarget(fw, fh, gl.RGBA16F, gl.NEAREST), makeTarget(fw, fh, gl.RGBA16F, gl.NEAREST)],
+      l: [makeTarget(fw, fh, gl.RGBA16F, gl.LINEAR), makeTarget(fw, fh, gl.RGBA16F, gl.LINEAR)]
+    };
+    clearTarget(sim.b[0]); clearTarget(sim.b[1]); clearTarget(sim.l[0]); clearTarget(sim.l[1]);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Mesh                                                                */
+/* ------------------------------------------------------------------ */
+let mesh = null;
+
+function parseGLB(buf){
+  const dv = new DataView(buf);
+  const jl = dv.getUint32(12, true);
+  const json = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jl)));
+  const binStart = 20 + jl + 8;
+  const prim = json.meshes[0].primitives[0];
+  function read(accIdx){
+    const acc = json.accessors[accIdx];
+    const bv = json.bufferViews[acc.bufferView];
+    const comps = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }[acc.type];
+    const csize = acc.componentType === 5126 || acc.componentType === 5125 ? 4 : acc.componentType === 5123 ? 2 : 1;
+    const stride = bv.byteStride || comps * csize;
+    const base = binStart + (bv.byteOffset || 0) + (acc.byteOffset || 0);
+    const out = acc.componentType === 5126 ? new Float32Array(acc.count * comps) : new Uint32Array(acc.count * comps);
+    for (let i = 0; i < acc.count; i++) {
+      for (let c = 0; c < comps; c++) {
+        const o = base + i * stride + c * csize;
+        out[i * comps + c] =
+          acc.componentType === 5126 ? dv.getFloat32(o, true) :
+          acc.componentType === 5125 ? dv.getUint32(o, true) :
+          acc.componentType === 5123 ? dv.getUint16(o, true) : dv.getUint8(o);
+      }
+    }
+    return out;
+  }
+  const pos = read(prim.attributes.POSITION);
+  let idx;
+  if (prim.indices !== undefined) idx = read(prim.indices);
+  else { idx = new Uint32Array(pos.length / 3); for (let i = 0; i < idx.length; i++) idx[i] = i; }
+  let nrm;
+  if (prim.attributes.NORMAL !== undefined) nrm = read(prim.attributes.NORMAL);
+  else {
+    // no normals in the file (e.g. a plain trimesh export): smooth vertex normals from the faces
+    nrm = new Float32Array(pos.length);
+    for (let i = 0; i < idx.length; i += 3) {
+      const a = idx[i] * 3, b = idx[i + 1] * 3, c = idx[i + 2] * 3;
+      const ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2];
+      const vx = pos[c] - pos[a], vy = pos[c + 1] - pos[a + 1], vz = pos[c + 2] - pos[a + 2];
+      const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      for (const o of [a, b, c]) { nrm[o] += nx; nrm[o + 1] += ny; nrm[o + 2] += nz; }
+    }
+    for (let i = 0; i < nrm.length; i += 3) {
+      const l = Math.hypot(nrm[i], nrm[i + 1], nrm[i + 2]) || 1;
+      nrm[i] /= l; nrm[i + 1] /= l; nrm[i + 2] /= l;
+    }
+  }
+  return { pos, nrm, idx };
+}
+
+function prepareMesh(g){
+  const n = g.pos.length / 3;
+  // re-orient: CONFIG.quarterTurns turns the model about Y (x' = -z, z' = x) until it faces +z
+  const P3 = new Float32Array(n * 3), N3 = new Float32Array(n * 3);
+  let minx = Infinity, miny = Infinity, minz = Infinity, maxx = -Infinity, maxy = -Infinity, maxz = -Infinity;
+  for (let i = 0; i < n; i++) {
+    let X = g.pos[i * 3], Y = g.pos[i * 3 + 1], Z = g.pos[i * 3 + 2];
+    let nx = g.nrm[i * 3], nz = g.nrm[i * 3 + 2];
+    for (let t = 0; t < ((CONFIG.quarterTurns % 4) + 4) % 4; t++) { const a = X; X = -Z; Z = a; const b = nx; nx = -nz; nz = b; }
+    P3[i * 3] = X; P3[i * 3 + 1] = Y; P3[i * 3 + 2] = Z;
+    N3[i * 3] = nx; N3[i * 3 + 1] = g.nrm[i * 3 + 1]; N3[i * 3 + 2] = nz;
+    if (X < minx) minx = X; if (X > maxx) maxx = X;
+    if (Y < miny) miny = Y; if (Y > maxy) maxy = Y;
+    if (Z < minz) minz = Z; if (Z > maxz) maxz = Z;
+  }
+  const cx = (minx + maxx) / 2, cy = (miny + maxy) / 2, cz = (minz + maxz) / 2;
+  const hw = (maxx - minx) / 2, hh = (maxy - miny) / 2;
+  const m = Math.min(hw, hh);
+  const data = new Float32Array(n * 6);
+  for (let i = 0; i < n; i++) {
+    data[i * 6] = (P3[i * 3] - cx) / hw;
+    data[i * 6 + 1] = (P3[i * 3 + 1] - cy) / hh;
+    data[i * 6 + 2] = (P3[i * 3 + 2] - cz) / m;
+    let nx = N3[i * 3] * hw, ny = N3[i * 3 + 1] * hh, nz = N3[i * 3 + 2] * m;
+    const l = Math.hypot(nx, ny, nz) || 1;
+    data[i * 6 + 3] = nx / l; data[i * 6 + 4] = ny / l; data[i * 6 + 5] = nz / l;
+  }
+  const idx = n > 65535 ? new Uint32Array(g.idx) : new Uint16Array(g.idx);
+
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  const vb = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+  gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+  gl.enableVertexAttribArray(1);
+  gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+  const ib = gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+  gl.bindVertexArray(null);
+
+  // fit factor: pose from CONFIG.fitPose, half extents (w/m, h/m, 1), D = 4|half|
+  const ex = (hw / hh) / Math.min(hw / hh, 1), ey = 1 / Math.min(hw / hh, 1);
+  const Dp = 4 * Math.hypot(ex, ey, 1);
+  const cA = Math.cos(rad(CONFIG.fitPose.rx)), sA = Math.sin(rad(CONFIG.fitPose.rx)), cB = Math.cos(rad(CONFIG.fitPose.ry)), sB = Math.sin(rad(CONFIG.fitPose.ry));
+  let mxX = 1e-6, mxY = 1e-6;
+  const stepV = Math.max(1, Math.floor(n / 4096));
+  for (let i = 0; i < n; i += stepV) {
+    const x0 = data[i * 6] * ex, y0 = data[i * 6 + 1] * ey, z0 = data[i * 6 + 2];
+    const y1 = y0 * cA - z0 * sA, z1 = y0 * sA + z0 * cA;       // Rx
+    const x2 = x0 * cB + z1 * sB, z2 = -x0 * sB + z1 * cB;      // Ry
+    const k = Dp / (Dp - z2);
+    mxX = Math.max(mxX, Math.abs(x2 * k)); mxY = Math.max(mxY, Math.abs(y1 * k));
+  }
+  const fit = Math.min(1, ex / mxX, ey / mxY);
+  mesh = { vao, count: idx.length, type: n > 65535 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, aspect: hw / hh, fit };
+}
+
+/* ------------------------------------------------------------------ */
+/* Demo geometry (used when CONFIG.glbUrl is empty): a rounded cube    */
+/* ------------------------------------------------------------------ */
+function demoGeometry(){
+  const N = 24, pos = [], nrm = [], idx = [];
+  const faces = [[0,0,1],[0,0,-1],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]];
+  const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  for (const f of faces) {
+    const u = Math.abs(f[1]) === 1 ? [1,0,0] : cross(f, [0,1,0]);
+    const v = cross(f, u);
+    const base = pos.length / 3;
+    for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) {
+      const s = i / N * 2 - 1, t = j / N * 2 - 1;
+      const p = [f[0] + s*u[0] + t*v[0], f[1] + s*u[1] + t*v[1], f[2] + s*u[2] + t*v[2]];
+      const l = Math.hypot(p[0], p[1], p[2]);
+      const q = p.map(c => c * 0.5 + c / l * 1.15 * 0.5);
+      const m = p.map((c, k) => f[k] * 0.5 + c / l * 0.5);
+      const ml = Math.hypot(m[0], m[1], m[2]) || 1;
+      pos.push(q[0], q[1], q[2]); nrm.push(m[0] / ml, m[1] / ml, m[2] / ml);
+    }
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const a = base + j * (N + 1) + i, b = a + 1, c = a + N + 1, d = c + 1;
+      idx.push(a, b, c, b, d, c);
+    }
+  }
+  return { pos: new Float32Array(pos), nrm: new Float32Array(nrm), idx: new Uint32Array(idx) };
+}
+
+/* ------------------------------------------------------------------ */
+/* Matrices                                                            */
+/* ------------------------------------------------------------------ */
+const rad = d => d * Math.PI / 180;
+function mul(a, b){
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
+    let s = 0;
+    for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k];
+    o[c * 4 + r] = s;
+  }
+  return o;
+}
+const Rx = a => { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]); };
+const Ry = a => { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]); };
+const Sc = (x, y, z) => new Float32Array([x,0,0,0, 0,y,0,0, 0,0,z,0, 0,0,0,1]);
+function upper3(m){ return [m[0],m[1],m[2], m[4],m[5],m[6], m[8],m[9],m[10]]; }
+// inverse transpose of a column-major mat3 (cofactor / det)
+function invT3(a){
+  const a00=a[0],a10=a[1],a20=a[2], a01=a[3],a11=a[4],a21=a[5], a02=a[6],a12=a[7],a22=a[8];
+  const c00=a11*a22-a12*a21, c01=a12*a20-a10*a22, c02=a10*a21-a11*a20;
+  const c10=a02*a21-a01*a22, c11=a00*a22-a02*a20, c12=a01*a20-a00*a21;
+  const c20=a01*a12-a02*a11, c21=a02*a10-a00*a12, c22=a00*a11-a01*a10;
+  const det = a00*c00 + a01*c01 + a02*c02;
+  const id = 1 / det;
+  // out[col*3+row] = C[row][col]
+  return new Float32Array([c00*id,c10*id,c20*id, c01*id,c11*id,c21*id, c02*id,c12*id,c22*id]);
+}
+
+/* ------------------------------------------------------------------ */
+/* Pointer                                                             */
+/* ------------------------------------------------------------------ */
+const ptr = { x: 0, y: 0, active: false };
+function onMove(e){
+  ptr.x = e.clientX; ptr.y = e.clientY;
+  if (e.pointerType === 'touch') { if (e.type === 'pointerdown' || (e.buttons & 1)) ptr.active = true; }
+  else ptr.active = true;
+}
+window.addEventListener('pointermove', onMove, { passive: true });
+window.addEventListener('pointerdown', onMove, { passive: true });
+window.addEventListener('pointerup', e => { if (e.pointerType === 'touch') ptr.active = false; }, { passive: true });
+window.addEventListener('pointercancel', () => { ptr.active = false; }, { passive: true });
+window.addEventListener('blur', () => { ptr.active = false; }, { passive: true });
+window.addEventListener('pointerout', e => { if (!e.relatedTarget) ptr.active = false; }, { passive: true });
+document.documentElement.addEventListener('mouseleave', () => { ptr.active = false; }, { passive: true });
+
+function pointerUV(){
+  const u = (ptr.x - boardRect.left) / boardRect.width;
+  const v = 1 - (ptr.y - boardRect.top) / boardRect.height;
+  return [Math.min(1, Math.max(0, u)), Math.min(1, Math.max(0, v))];
+}
+
+/* ------------------------------------------------------------------ */
+/* Frame                                                               */
+/* ------------------------------------------------------------------ */
+let time = 0;
+let mouseSm = [0.5, 0.5], hoverSm = 0;
+let mouseRaw = null, mousePrev = null;
+let liveUntil = 0;
+const STEP = 1 / 60;
+
+function simStep(a, b, hover){
+  const s = sim, i = s.i, j = 1 - i;
+  gl.disable(gl.DEPTH_TEST);
+  gl.bindVertexArray(emptyVAO);
+  const asp = W / H;
+  gl.viewport(0, 0, s.w, s.h);
+  // burst
+  gl.bindFramebuffer(gl.FRAMEBUFFER, s.b[j].fbo);
+  gl.useProgram(P.burst.p);
+  bindTex(0, s.b[i].tex);
+  gl.uniform1i(P.burst.u('uPrev'), 0);
+  gl.uniform2f(P.burst.u('uAsp'), asp, 1);
+  gl.uniform2f(P.burst.u('uA'), a[0] * asp, a[1]);
+  gl.uniform2f(P.burst.u('uB'), b[0] * asp, b[1]);
+  gl.uniform1f(P.burst.u('uDt'), STEP);
+  gl.uniform1f(P.burst.u('uHover'), hover);
+  gl.uniform3f(P.burst.u('uPart'), rad(PART[0]), PART[1], PART[2]);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  // lag
+  gl.bindFramebuffer(gl.FRAMEBUFFER, s.l[j].fbo);
+  gl.useProgram(P.lag.p);
+  bindTex(0, s.b[j].tex);
+  bindTex(1, s.l[i].tex);
+  gl.uniform1i(P.lag.u('uBurst'), 0);
+  gl.uniform1i(P.lag.u('uLag'), 1);
+  gl.uniform1f(P.lag.u('uDt'), STEP);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  s.i = j;
+}
+
+function simulate(dt, now){
+  const s = sim;
+  const total = s.acc + dt;
+  const nSteps = Math.min(Math.floor(total / STEP), 4);
+  s.acc = Math.max(0, total - Math.floor(total / STEP) * STEP);
+  if (nSteps <= 0) return;
+  const cur = mouseRaw, prev = mousePrev || mouseRaw;
+  for (let n = 0; n < nSteps; n++) {
+    let a, b, hover = 0;
+    if (cur) {
+      const t0 = n / nSteps, t1 = (n + 1) / nSteps;
+      a = [prev[0] + (cur[0] - prev[0]) * t0, prev[1] + (cur[1] - prev[1]) * t0];
+      b = [prev[0] + (cur[0] - prev[0]) * t1, prev[1] + (cur[1] - prev[1]) * t1];
+      hover = 1;
+    } else { a = b = [-10, -10]; }
+    simStep(a, b, hover);
+  }
+  if (cur) mousePrev = cur;
+}
+
+function drawScene(flowTime, spin, useRipples, useDis){
+  const px = W / ART_W;
+  const aspect = mesh.aspect;
+  const PO = portrait && CONFIG.portrait ? CONFIG.portrait : CONFIG;   // optional portrait override: { size, center }
+  const SZ = PO.size || CONFIG.size, CT = PO.center || CONFIG.center;
+  const bw = SZ * aspect, bh = SZ;
+  const d = mesh.fit;
+  const c = bw / 2 * px, l = bh / 2 * px, u = Math.min(bw, bh) / 2 * px;
+  const radius = Math.hypot(c, l, u) * d;
+  const D = 4 * radius;
+  const cx = CT[0] * px, cy = H - CT[1] * px;
+
+  const rot = mul(Ry(rad(16.26)), mul(Rx(rad(-12.45)), Ry(spin)));
+  const M = mul(Sc(d, d, d), mul(rot, Sc(c, l, u)));
+  const nm = invT3(upper3(M));
+  const rot3 = new Float32Array(upper3(rot));
+
+  gl.viewport(0, 0, W, H);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, msaa.fbo);
+  gl.clearColor(0, 0, 0, 0);
+  gl.clearDepth(1);
+  gl.enable(gl.DEPTH_TEST);
+  gl.depthFunc(gl.LEQUAL);
+  gl.depthMask(true);
+  gl.disable(gl.CULL_FACE);
+  gl.disable(gl.BLEND);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  const B = P.mesh;
+  gl.useProgram(B.p);
+  gl.uniformMatrix4fv(B.u('uModel'), false, M);
+  gl.uniformMatrix3fv(B.u('uNormalMat'), false, nm);
+  gl.uniformMatrix3fv(B.u('uRot'), false, rot3);
+  gl.uniform2f(B.u('uSize'), W, H);
+  gl.uniform2f(B.u('uCenter'), cx, cy);
+  gl.uniform1f(B.u('uD'), D);
+  gl.uniform3f(B.u('uStretch'), c / u, l / u, 1);
+  gl.uniform1f(B.u('uFlow'), flowTime);
+  gl.uniform1f(B.u('uRadius'), radius);
+  gl.uniform1f(B.u('uHover'), useRipples ? hoverSm : 0);
+  gl.uniform2f(B.u('uPointer'), mouseSm[0] * W - cx, mouseSm[1] * H - cy);
+  gl.bindVertexArray(mesh.vao);
+  gl.drawElements(gl.TRIANGLES, mesh.count, mesh.type, 0);
+
+  // resolve MSAA into the model texture
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER, msaa.fbo);
+  gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, T.model.fbo);
+  gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+
+  gl.disable(gl.DEPTH_TEST);
+  gl.bindVertexArray(emptyVAO);
+
+  // dither
+  gl.bindFramebuffer(gl.FRAMEBUFFER, T.dither.fbo);
+  gl.viewport(0, 0, W, H);
+  gl.useProgram(P.dither.p);
+  bindTex(0, T.model.tex);
+  gl.uniform1i(P.dither.u('uSrc'), 0);
+  gl.uniform2f(P.dither.u('uRes'), W, H);
+  gl.uniform3f(P.dither.u('uDark'), DARK[0], DARK[1], DARK[2]);
+  gl.uniform3f(P.dither.u('uLight'), LIGHT[0], LIGHT[1], LIGHT[2]);
+  gl.uniform1f(P.dither.u('uInv'), CONFIG.invert ? 1 : 0);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+  let finalTex = T.dither.tex;
+  if (useDis) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, T.dis.fbo);
+    gl.viewport(0, 0, W, H);
+    gl.useProgram(P.dis.p);
+    bindTex(0, T.dither.tex);
+    bindTex(1, sim.l[sim.i].tex);
+    gl.uniform1i(P.dis.u('uImg'), 0);
+    gl.uniform1i(P.dis.u('uField'), 1);
+    gl.uniform2f(P.dis.u('uRes'), W, H);
+    gl.uniform2f(P.dis.u('uFRes'), sim.w, sim.h);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    finalTex = T.dis.tex;
+  }
+
+  // output
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, W, H);
+  gl.useProgram(P.out.p);
+  bindTex(0, finalTex);
+  gl.uniform1i(P.out.u('uSrc'), 0);
+  gl.uniform3f(P.out.u('uBg'), BG[0], BG[1], BG[2]);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+function drawStill(){
+  if (!mesh) return;
+  drawScene(0, rad(CONFIG.spinOffsetDeg), false, false);
+  needsRedraw = false;
+}
+
+let last = 0, raf = 0;
+function frame(now){
+  raf = requestAnimationFrame(frame);
+  const dt = Math.min((now - last) / 1000, 0.1);
+  last = now;
+  time += dt;
+  if (!mesh) return;
+
+  const live = ptr.active;
+  const target = pointerUV();
+  const kM = 1 - Math.exp(-dt / 0.12);
+  const kH = 1 - Math.exp(-dt / 0.25);
+  if (live && hoverSm < 0.01) mouseSm = target.slice();
+  else if (live) { mouseSm[0] += (target[0] - mouseSm[0]) * kM; mouseSm[1] += (target[1] - mouseSm[1]) * kM; }
+  hoverSm += ((live ? 1 : 0) - hoverSm) * kH;
+
+  mouseRaw = live ? target : null;
+  if (!live) mousePrev = null;
+  if (live) liveUntil = now + 5000;
+  const simOn = CAN_DIS && now < liveUntil;
+  if (simOn) simulate(dt, now);
+
+  const spin = rad(CONFIG.spinOffsetDeg + ((time / CONFIG.spinPeriodS) % 1) * 360);
+  drawScene(time * 0.55, spin, true, simOn);
+  if (mousePrev === null && live) mousePrev = mouseRaw;
+}
+
+function start(){
+  cancelAnimationFrame(raf);
+  if (reduced) { drawStill(); return; }
+  last = performance.now();
+  raf = requestAnimationFrame(frame);
+}
+
+let rz = 0;
+window.addEventListener('resize', () => {
+  layout();
+  if (reduced) drawStill();
+});
+reduceMQ.addEventListener && reduceMQ.addEventListener('change', e => { reduced = e.matches; start(); });
+
+layout();
+
+if (!CONFIG.glbUrl) { prepareMesh(demoGeometry()); start(); }
+else fetch(CONFIG.glbUrl, { mode: 'cors' })
+  .then(r => { if (!r.ok) throw new Error('GLB ' + r.status); return r.arrayBuffer(); })
+  .then(buf => { prepareMesh(parseGLB(buf)); start(); })
+  .catch(err => { console.error('dither-hero: model failed to load (' + err.message + ')'); canvas.style.display = 'none'; document.getElementById('note').hidden = false; });
+
+// test hook: window.__dither
+window.__dither = { get time(){ return time; }, set time(v){ time = v; }, get fit(){ return mesh && mesh.fit; }, get tris(){ return mesh && mesh.count / 3; }, draw: drawStill, get reduced(){ return reduced; } };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+.logo{left:calc(45*var(--u));top:calc(36.84*var(--u));font-family:"Inter",system-ui,sans-serif;font-weight:500;font-size:calc(20*var(--u));line-height:1.2;letter-spacing:-.08em}
+
+.links,.btn{font-family:"Geist Mono",ui-monospace,monospace;font-weight:400;font-size:max(10px,calc(16.39*var(--u)));line-height:1.2;letter-spacing:calc(-.68*var(--u))}
+.links{left:calc(45*var(--u));top:calc(78*var(--u));display:flex;gap:calc(28*var(--u));opacity:.75}
+.btn{right:calc(45*var(--u));top:calc(31*var(--u));height:max(24px,calc(35.67*var(--u)));padding:0 max(8px,calc(16*var(--u)));display:flex;align-items:center;justify-content:center;border:1px solid var(--ink);border-radius:0}
+
+.h{font-family:"Geist",system-ui,sans-serif;font-weight:400;font-size:max(34px,calc(96*var(--u)));line-height:1;letter-spacing:-.08em}
+.h1{left:calc(45*var(--u));top:calc(155.3*var(--u));white-space:pre}
+.h2{right:calc(44.7*var(--u));bottom:calc(40*var(--u));width:max(132px,calc(380*var(--u)));text-align:left}
+
+.stat{display:flex;gap:max(7px,calc(12.2*var(--u)))}
+.stat i{flex:none;display:block;width:max(8px,calc(13*var(--u)));height:max(8px,calc(13*var(--u)));background:var(--mark)}
+.stat b{display:block;font-family:"Geist",system-ui,sans-serif;font-weight:500;font-size:max(9px,calc(12*var(--u)));line-height:1.1}
+.stat span{display:block;font-family:"Geist Mono",ui-monospace,monospace;font-weight:400;font-size:max(9px,calc(12*var(--u)));line-height:1.1;opacity:.6;margin-top:calc(1.9*var(--u));white-space:pre}
+/* Stats: one column, top right, aligned with the headline */
+.s1,.s2,.s3{left:calc(1215*var(--u))}
+.s1{top:calc(160*var(--u))}
+.s2{top:calc(212*var(--u))}
+.s3{top:calc(264*var(--u))}
+
+.tag{left:calc(45*var(--u));bottom:calc(40*var(--u));width:max(200px,calc(314*var(--u)));font-family:"Geist",system-ui,sans-serif;font-weight:500;font-size:max(11px,calc(18*var(--u)));line-height:1.1}
+
+/* Shown only if the model fails to load */
+.note{left:50%;top:50%;transform:translate(-50%,-50%);font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;opacity:.6}
+
+/* Portrait: phones and portrait tablets */
+body.portrait .logo{left:16px;top:20px;font-size:20px}
+body.portrait .btn{right:16px;top:14px;height:34px;padding:0 14px;font-size:13px;letter-spacing:-.4px}
+body.portrait .links{left:16px;top:64px;transform:none;gap:18px;font-size:11.5px;letter-spacing:-.3px}
+body.portrait .h{font-size:clamp(44px,13.5vw,72px)}
+body.portrait .h1{left:16px;top:100px}
+body.portrait .h2{right:16px;bottom:166px;width:min(72%,330px);text-align:right}
+body.portrait .tag{left:16px;bottom:72px;width:min(330px,calc(100% - 32px));font-size:14px}
+body.portrait .stat{top:auto;bottom:16px;width:calc((100% - 52px)/3);gap:7px}
+body.portrait .stat i{width:9px;height:9px;margin-top:1px}
+body.portrait .stat b,body.portrait .stat span{font-size:10.5px;white-space:normal;margin-top:0}
+body.portrait .stat span{margin-top:2px}
+body.portrait .s3{left:16px;right:auto}
+body.portrait .s1{left:calc(26px + (100% - 52px)/3);right:auto}
+body.portrait .s2{right:16px;left:auto}
