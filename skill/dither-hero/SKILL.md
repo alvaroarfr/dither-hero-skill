@@ -1,6 +1,6 @@
 ---
 name: dither-hero
-description: Use when the user wants a dithered 3D hero, a spinning model landing page, a WebGL dither effect, or a "disintegrate on hover" product or portfolio hero from a GLB model, two colours and some copy. Builds a one-file WebGL2 page (chrome studio lighting, 8x8 Bayer two-tone dither, cursor particle scatter) from a template, finds and prepares a licensed model, and verifies the page.
+description: Use when the user wants a dithered 3D hero, a spinning model landing page, a WebGL dither effect, or a "disintegrate on hover" product or portfolio hero from a GLB model, two colours and some copy. Builds a one-file WebGL2 page (chrome studio lighting, 8x8 Bayer two-tone dither, cursor particle scatter) from a template. Asks which object to show and where the model comes from (a free model found online, the user's own file, or one built in Blender), prepares it and verifies the page.
 ---
 
 # dither-hero
@@ -22,9 +22,19 @@ Files next to this one (resolve them from this skill's folder):
 4. **No em dashes** in any copy.
 5. **Own palette per site.** Each site gets its own colours, chosen to suit its model. Never reuse another site's palette.
 
+## Start here: ask two things
+Before any work, unless the request already answers them:
+1. **What object?** If the user did not name one, ask what should spin in the hero (a product, a symbol of the brand, anything with a clear silhouette). Offer 2 or 3 ideas that fit their brand if they are unsure.
+2. **Where does the model come from?** Ask, with these three options:
+   - **Search the web for a free model.** You look for a CC0 or CC-BY model (step 2 below), show the user 2 or 3 candidates with source, licence and triangle count, and download only the one they approve.
+   - **I already have one.** Ask for the path to the file (GLB, glTF, OBJ, STL or PLY; an FBX or .blend file is exported to GLB in Blender first). Their own model needs no credit; if they got it elsewhere, ask for its licence.
+   - **Create it in Blender.** You write a Blender Python script that builds the object from primitives and modifiers and exports a GLB, then run it headless: `blender --background --python make_model.py -- sites/<name>/source/model.glb`. Find Blender on PATH, or in `C:\Program Files\Blender Foundation\Blender <version>\blender.exe` (Windows) or `/Applications/Blender.app/Contents/MacOS/Blender` (Mac). If it is not installed, say so and offer a pure Python mesh instead (numpy + trimesh, like `make_ring.py` in the signet example). A made model is the user's own work: no credit needed. Keep the script next to the page so the model can be rebuilt.
+
+Ask one question at a time and wait for the answer.
+
 ## Workflow
-1. **Concept.** Pick the model first, then the palette that suits it (a green phosphor palette on a hand is a choice; gold on a hand is a mismatch). Settle headline, 3 stats, one tagline, 4 nav labels, one button label.
-2. **Model.** Find a GLB or mesh under rule 1. Good targets: a single clean mesh of 20k to 150k triangles, one readable silhouette, no textures needed. Sources: Poly Haven (CC0), Smithsonian 3D (CC0, open in the user's own browser if the site blocks you), Khronos glTF-Sample-Assets (CC-BY), NIH 3D (CC-BY), Sketchfab (filter to CC0 or CC-BY, check the NoAI tag). Download only after the user says yes.
+1. **Concept.** With the object settled, pick the palette that suits it (a green phosphor palette on a hand is a choice; gold on a hand is a mismatch). Settle headline, 3 stats, one tagline, 4 nav labels, one button label.
+2. **Model.** Get it from the source the user chose. Good targets: a single clean mesh of 20k to 150k triangles, one readable silhouette, no textures needed. When searching, keep to rule 1. Sources: Poly Haven (CC0), Smithsonian 3D (CC0, open in the user's own browser if the site blocks you), Khronos glTF-Sample-Assets (CC-BY), NIH 3D (CC-BY), Sketchfab (filter to CC0 or CC-BY, check the NoAI tag). Download only after the user says yes. A Blender or Python model: check the silhouette from the front and three-quarter view before prep.
 3. **Prep.** `python -I scripts/prep_model.py <input> sites/<name>/model.glb` (needs `pip install trimesh numpy fast-simplification`). It prints triangles before and after, bounding box and centre.
 4. **Copy the template** to the site folder, set `glbUrl: 'model.glb'`, serve the folder (a static server; `fetch` does not work from `file://`).
 5. **Fill CONFIG** (below). Turn the model with `quarterTurns` until it faces the viewer.

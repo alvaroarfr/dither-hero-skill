@@ -40,7 +40,12 @@ Foldline shoe model: MaterialsVariantsShoe, (c) 2021 Shopify, CC BY 4.0, from th
 
 > Build me a dither hero for a coffee brand. Dark green and cream, a coffee cup that spins, particles that rise.
 
-Claude picks a licensed model (it asks before downloading anything), writes the copy, builds the page and checks it at desktop and phone sizes.
+If you don't name an object, Claude asks what should spin in the hero. Then it asks where the model comes from:
+- **Find a free one online.** Claude searches CC0 and CC BY libraries, shows you a few candidates with their licence, and downloads only the one you pick.
+- **Use your own.** Point it at a GLB, glTF, OBJ, STL or PLY file.
+- **Build it in Blender.** Claude writes a Blender script that models the object and exports it, so the model is yours with no credit needed. No Blender installed? It builds the mesh in plain Python instead.
+
+Then it writes the copy, builds the page and checks it at desktop and phone sizes.
 
 ## See the example first
 The page loads its model with `fetch`, so open it through a local server, not by double-clicking:
